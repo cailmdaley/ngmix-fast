@@ -1,0 +1,12 @@
+ngmix-fast is distributed under the GNU General Public License, version 3 or
+(at your option) any later version; see LICENSE.
+
+It reimplements algorithms of, and calls, these projects:
+
+- ngmix, Copyright (C) 2010 Erin S. Sheldon, GNU GPL version 2 or later
+  (https://github.com/esheldon/ngmix).
+- metacal, Copyright (c) 2026 Erin Sheldon, MIT License, reproduced in
+  NOTICE-metacal-MIT (https://github.com/esheldon/metacal);
+  metacal-local.patch modifies one line of it.
+- ShapePipe, Copyright (c) 2024 CosmoStat, MIT License
+  (https://github.com/CosmoStat/shapepipe).

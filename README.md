@@ -1,5 +1,8 @@
 # ngmix-fast
 
+Fast engines (CPU Numba and GPU JAX) for the ngmix metacalibration that ShapePipe runs for UNIONS.
+A research prototype: benchmarks and parity checks are on synthetic stamps only.
+
 Prototype fast engines for ngmix metacalibration as run by ShapePipe for UNIONS
 (FusionFilter: multi-epoch r-band, `fitgauss`, joint response).
 
@@ -12,4 +15,6 @@ Prototype fast engines for ngmix metacalibration as run by ShapePipe for UNIONS
   (the campaign pins `cailmdaley/metacal@808cb293`).
 - `results/` — benchmark/parity JSON and figures from synthetic stamps on Rorqual.
 
-Notes: pando fiber `unions/ngmix-jax-speedup-redesign`.
+The production backend lives in ShapePipe (`NGMIX_BACKEND = numba`).
+
+Licence: GPL-3.0-or-later; see LICENSE and NOTICE.
