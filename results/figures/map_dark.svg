@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 710" role="img" aria-label="Architectural map and measured speedups for UNIONS ngmix acceleration">
+    <rect x="0" y="0" width="1200" height="710" fill="#191419"/>
+
+    <!-- Header bar -->
+    <text x="28" y="42" font-family="DejaVu Sans Mono, monospace" font-size="12" letter-spacing="2" fill="#EE8A7C">UNIONS SHAPEPIPE · NGMIX METACAL REDESIGN · RORQUAL BENCHMARKS (BLINDED SYNTHETIC)</text>
+    <text x="28" y="80" font-family="Georgia, serif" font-style="italic" font-size="33" fill="#F3E9D8">Ship Path A3 Numba CPU for v2.1.0 (10× faster, 11 core-yr DR6);</text>
+    <text x="28" y="114" font-family="Georgia, serif" font-style="italic" font-size="33" fill="#F3E9D8">Ship Path B JAX on H100 GPU for v2.2.0 / narcissus+genshear.</text>
+    <line x1="28" y1="132" x2="1172" y2="132" stroke="#4B3B46" stroke-width="1.2"/>
+
+    <!-- REGION 1: Stock Bottleneck -->
+    <a href="#sec-hotpath">
+      <g class="card">
+        <rect x="28" y="150" width="554" height="222" rx="4" fill="#221B21" stroke="#EE8A7C" stroke-width="1.6"/>
+        <rect x="28" y="150" width="554" height="6" fill="#EE8A7C"/>
+        <text x="46" y="180" font-family="DejaVu Sans Mono, monospace" font-size="11" letter-spacing="1.2" fill="#EE8A7C">§ 1 · STOCK HOT-PATH PROFILE (51×51, 1 CORE)</text>
+        <text x="46" y="206" font-family="Georgia, serif" font-size="19.5" font-weight="600" fill="#F3E9D8">85.9% of FusionFilter sits in GalSim FFTs</text>
+        <!-- Stacked bar inside card -->
+        <rect x="46" y="224" width="420" height="24" rx="2" fill="#A93B2F"/>
+        <rect x="468" y="224" width="25" height="24" rx="2" fill="#E3B86F"/>
+        <rect x="495" y="224" width="36" height="24" rx="2" fill="#AEBCF0"/>
+        <rect x="533" y="224" width="12" height="24" rx="2" fill="#8FCBBF"/>
+        <text x="256" y="240" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="600" fill="#FFFFFF">MetaCal FFT + FusionFilter: 771 ms (85.9%)</text>
+        <text x="46" y="272" font-family="DejaVu Sans Mono, monospace" font-size="11.5" fill="#F3E9D8">r fixnoise: 373 ms → r Fusion: 898 ms (2.41×) → r+z: 1,249 ms</text>
+        <text x="46" y="297" font-family="Georgia, serif" font-size="14.2" fill="#C4B39C">• 414 ms builds FusionFilter via redundant DeltaImpulse GalSim passes.</text>
+        <text x="46" y="319" font-family="Georgia, serif" font-size="14.2" fill="#C4B39C">• 45–155 ms refits known round reconv PSF 25–30× (ngmix.py:2949 bug).</text>
+        <text x="46" y="341" font-family="Georgia, serif" font-size="14.2" fill="#C4B39C">• Full DR6 on stock r+z FusionFilter swells from 28.2 → 77.4 clean core-yr.</text>
+      </g>
+    </a>
+
+    <!-- REGION 2: Path A3 CPU Numba (Ship v2.1.0) -->
+    <a href="#sec-path-a">
+      <g class="card">
+        <rect x="618" y="150" width="554" height="222" rx="4" fill="#221B21" stroke="#E3B86F" stroke-width="1.8"/>
+        <rect x="618" y="150" width="554" height="6" fill="#E3B86F"/>
+        <text x="636" y="180" font-family="DejaVu Sans Mono, monospace" font-size="11" letter-spacing="1.2" fill="#E3B86F">§ 2 · PATH A3 CPU NUMBA · RECOMMENDED FOR V2.1.0</text>
+        <text x="636" y="206" font-family="Georgia, serif" font-size="19.5" font-weight="600" fill="#F3E9D8">9.5×–16.4× faster on 192c EPYC; zero I/O rewrite</text>
+        <!-- Key stat pills -->
+        <rect x="636" y="222" width="162" height="48" rx="3" fill="rgba(227,184,111,0.14)"/>
+        <text x="717" y="244" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="700" fill="#E3B86F">1,651 gal/s</text>
+        <text x="717" y="262" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.8" fill="#C4B39C">r+z Fusion (192c EPYC)</text>
+
+        <rect x="812" y="222" width="162" height="48" rx="3" fill="rgba(227,184,111,0.14)"/>
+        <text x="893" y="244" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="700" fill="#E3B86F">11.0 core-yr</text>
+        <text x="893" y="262" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.8" fill="#C4B39C">Full DR6 (vs 77.4 stock)</text>
+
+        <rect x="988" y="222" width="166" height="48" rx="3" fill="rgba(227,184,111,0.14)"/>
+        <text x="1071" y="244" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="700" fill="#E3B86F">1.27× cost</text>
+        <text x="1071" y="262" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.8" fill="#C4B39C">Fusion/fixnoise (was 2.5×)</text>
+
+        <text x="636" y="297" font-family="Georgia, serif" font-size="14.2" fill="#C4B39C">• A1 analytic reconv PSF + A2 half-plane MetaCal + A3 analytic Numba LM.</text>
+        <text x="636" y="319" font-family="Georgia, serif" font-size="14.2" fill="#C4B39C">• Drop-in inside ShapePipe's existing per-tile CPU workers &amp; SqliteDict.</text>
+        <text x="636" y="341" font-family="Georgia, serif" font-size="14.2" fill="#C4B39C">• Beats JAX-CPU by 24–29× (L2-resident + sparse k-cut &amp; UberSeg skips).</text>
+      </g>
+    </a>
+
+    <!-- REGION 3: Path B JAX H100 GPU -->
+    <a href="#sec-path-b">
+      <g class="card">
+        <rect x="28" y="392" width="554" height="222" rx="4" fill="#221B21" stroke="#8FCBBF" stroke-width="1.8"/>
+        <rect x="28" y="392" width="554" height="6" fill="#8FCBBF"/>
+        <text x="46" y="422" font-family="DejaVu Sans Mono, monospace" font-size="11" letter-spacing="1.2" fill="#8FCBBF">§ 3 · PATH B JAX-NGMIX · H100 80GB GPU (V2.2 / DIFFERENTIABLE)</text>
+        <text x="46" y="448" font-family="Georgia, serif" font-size="19.5" font-weight="600" fill="#F3E9D8">1× H100 matches 192c EPYC; 4× H100 = 33× stock</text>
+
+        <rect x="46" y="464" width="162" height="48" rx="3" fill="rgba(143,203,191,0.13)"/>
+        <text x="127" y="486" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="700" fill="#8FCBBF">1,451 gal/s</text>
+        <text x="127" y="504" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.8" fill="#C4B39C">1× H100 e2e r+z Fusion</text>
+
+        <rect x="222" y="464" width="166" height="48" rx="3" fill="rgba(143,203,191,0.13)"/>
+        <text x="305" y="486" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="700" fill="#8FCBBF">67–408 H100-h</text>
+        <text x="305" y="504" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.8" fill="#C4B39C">DR6 (+3.1 cy CPU floor)</text>
+
+        <rect x="402" y="464" width="162" height="48" rx="3" fill="rgba(143,203,191,0.13)"/>
+        <text x="483" y="486" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="700" fill="#8FCBBF">4.6 GB VRAM</text>
+        <text x="483" y="504" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.8" fill="#C4B39C">B=512 (compile 5.6 s)</text>
+
+        <text x="46" y="539" font-family="Georgia, serif" font-size="14.2" fill="#C4B39C">• Fused dynamic_slice(6,6) Quintic gather (10–14× faster) + active-lane LM.</text>
+        <text x="46" y="561" font-family="Georgia, serif" font-size="14.2" fill="#C4B39C">• Also supports GaussMom (2,083 gal/s) and 16-comp BDF (385 gal/s).</text>
+        <text x="46" y="583" font-family="Georgia, serif" font-size="14.2" fill="#C4B39C">• Outruns SqliteDict (1,348 gal/s) → needs HDF5 cubes (26,868 gal/s).</text>
+      </g>
+    </a>
+
+    <!-- REGION 4: Parity & Differentiability Probe -->
+    <a href="#sec-parity">
+      <g class="card">
+        <rect x="618" y="392" width="554" height="222" rx="4" fill="#221B21" stroke="#AEBCF0" stroke-width="1.6"/>
+        <rect x="618" y="392" width="554" height="6" fill="#AEBCF0"/>
+        <text x="636" y="422" font-family="DejaVu Sans Mono, monospace" font-size="11" letter-spacing="1.2" fill="#AEBCF0">§ 4 · PARITY, SHEAR RECOVERY &amp; AUTODIFF ∂e/∂g PROBE</text>
+        <text x="636" y="448" font-family="Georgia, serif" font-size="19.5" font-weight="600" fill="#F3E9D8">Machine parity, |m| &lt; 10⁻⁴, and autodiff limits</text>
+
+        <rect x="636" y="464" width="162" height="48" rx="3" fill="rgba(174,188,240,0.13)"/>
+        <text x="717" y="486" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="16.5" font-weight="700" fill="#AEBCF0">1.2 × 10⁻¹⁵</text>
+        <text x="717" y="504" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.8" fill="#C4B39C">med |Δg₁| JAX vs A3</text>
+
+        <rect x="812" y="464" width="162" height="48" rx="3" fill="rgba(174,188,240,0.13)"/>
+        <text x="893" y="486" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="16.5" font-weight="700" fill="#AEBCF0">+2.1 × 10⁻⁶</text>
+        <text x="893" y="504" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.8" fill="#C4B39C">noiseless m (γ=0.005)</text>
+
+        <rect x="988" y="464" width="166" height="48" rx="3" fill="rgba(174,188,240,0.13)"/>
+        <text x="1071" y="486" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="16.5" font-weight="700" fill="#AEBCF0">5.3 × 10⁻⁶</text>
+        <text x="1071" y="504" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.8" fill="#C4B39C">med |R_AD − R_FD|</text>
+
+        <text x="636" y="539" font-family="Georgia, serif" font-size="14.2" fill="#C4B39C">• fp32 MetaCal + fp64 LM matches fp64 to |Δm| = 4.7×10⁻⁷; 5/5 tests pass.</text>
+        <text x="636" y="561" font-family="Georgia, serif" font-size="14.2" fill="#C4B39C">• AD without R_sel gives +20.0% bias; 1-pass Taylor R_sel cures it (+4.34%).</text>
+        <text x="636" y="583" font-family="Georgia, serif" font-size="14.2" fill="#C4B39C">• Pixel-level detection/blending R_det still requires finite-diff MetaDetect.</text>
+      </g>
+    </a>
+
+    <!-- Bottom DR6 Amdahl Strip -->
+    <rect x="28" y="634" width="1144" height="54" rx="4" fill="#221B21" stroke="#4B3B46" stroke-width="1.2"/>
+    <text x="48" y="657" font-family="DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#F3E9D8">FULL DR6 (23,114 TILES, r+z FUSIONFILTER)</text>
+    <text x="48" y="676" font-family="DejaVu Sans Mono, monospace" font-size="12.5" fill="#C4B39C">Stock CPU: <tspan fill="#EE8A7C" font-weight="700">77.4 cy</tspan>  ·  Path B JAX CPU: <tspan fill="#EE8A7C" font-weight="700">192.9 cy (avoid)</tspan>  ·  Path A3 Numba CPU: <tspan fill="#E3B86F" font-weight="700">11.0 cy</tspan>  ·  Path B H100 GPU: <tspan fill="#8FCBBF" font-weight="700">3.1 CPU cy + 67–408 H100-h</tspan></text>
+    <text x="1152" y="667" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#C4B39C">click any card ↓</text>
+  </svg>

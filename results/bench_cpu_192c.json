@@ -1,0 +1,246 @@
+{
+  "cpu_model": "Model name:                              AMD EPYC 9654 96-Core Processor",
+  "n_cores": 192,
+  "configs": [
+    {
+      "label": "stock_r_51_fixnoise",
+      "engine": "stock_ngmix",
+      "bands": [
+        "r"
+      ],
+      "mode": "fixnoise",
+      "workers": 192,
+      "threads_per_worker": 1,
+      "node_gal_per_sec": 511.02344003912225,
+      "per_core_gal_per_sec": 2.6615804168704282,
+      "ms_per_gal_1core": 375.7166207195919,
+      "sec_per_100k_tile_1node": 195.68573995812076,
+      "median_worker_sec": 2.2191175573971123,
+      "wall_incl_warmup_sec": 13.602018007775769,
+      "total_galaxies_measured": 1152
+    },
+    {
+      "label": "stock_r_51_fusion",
+      "engine": "stock_ngmix",
+      "bands": [
+        "r"
+      ],
+      "mode": "fusion",
+      "workers": 192,
+      "threads_per_worker": 1,
+      "node_gal_per_sec": 204.804661158589,
+      "per_core_gal_per_sec": 1.0666909435343177,
+      "ms_per_gal_1core": 937.4786633949029,
+      "sec_per_100k_tile_1node": 488.2701371848453,
+      "median_worker_sec": 3.578975718934089,
+      "wall_incl_warmup_sec": 15.923661689972505,
+      "total_galaxies_measured": 768
+    },
+    {
+      "label": "stock_rz_51_fusion",
+      "engine": "stock_ngmix",
+      "bands": [
+        "r",
+        "z"
+      ],
+      "mode": "fusion",
+      "workers": 192,
+      "threads_per_worker": 1,
+      "node_gal_per_sec": 174.7240876321187,
+      "per_core_gal_per_sec": 0.9100212897506182,
+      "ms_per_gal_1core": 1098.8753903483284,
+      "sec_per_100k_tile_1node": 572.3309324730877,
+      "median_worker_sec": 3.2865964270895347,
+      "wall_incl_warmup_sec": 14.041633387794718,
+      "total_galaxies_measured": 576
+    },
+    {
+      "label": "stock_rgz_51_fusion",
+      "engine": "stock_ngmix",
+      "bands": [
+        "r",
+        "g",
+        "z"
+      ],
+      "mode": "fusion",
+      "workers": 192,
+      "threads_per_worker": 1,
+      "node_gal_per_sec": 99.20265332399686,
+      "per_core_gal_per_sec": 0.5166804860624836,
+      "ms_per_gal_1core": 1935.432103543905,
+      "sec_per_100k_tile_1node": 1008.0375539291172,
+      "median_worker_sec": 6.4994439439615235,
+      "wall_incl_warmup_sec": 41.89148610900156,
+      "total_galaxies_measured": 576
+    },
+    {
+      "label": "path_a3_r_51_fixnoise",
+      "engine": "path_a3_numba",
+      "bands": [
+        "r"
+      ],
+      "mode": "fixnoise",
+      "workers": 192,
+      "threads_per_worker": 1,
+      "node_gal_per_sec": 2638.886972038879,
+      "per_core_gal_per_sec": 13.744202979369161,
+      "ms_per_gal_1core": 72.75794758714328,
+      "sec_per_100k_tile_1node": 37.8947643683038,
+      "median_worker_sec": 4.281965821515769,
+      "wall_incl_warmup_sec": 11.509716486092657,
+      "total_galaxies_measured": 11520
+    },
+    {
+      "label": "path_a3_r_51_fusion",
+      "engine": "path_a3_numba",
+      "bands": [
+        "r"
+      ],
+      "mode": "fusion",
+      "workers": 192,
+      "threads_per_worker": 1,
+      "node_gal_per_sec": 2076.852880879644,
+      "per_core_gal_per_sec": 10.816942087914812,
+      "ms_per_gal_1core": 92.44756899616263,
+      "sec_per_100k_tile_1node": 48.149775518834694,
+      "median_worker_sec": 3.5642087075393647,
+      "wall_incl_warmup_sec": 9.867524000117555,
+      "total_galaxies_measured": 7680
+    },
+    {
+      "label": "path_a3_rz_51_fusion",
+      "engine": "path_a3_numba",
+      "bands": [
+        "r",
+        "z"
+      ],
+      "mode": "fusion",
+      "workers": 192,
+      "threads_per_worker": 1,
+      "node_gal_per_sec": 1651.1217728684098,
+      "per_core_gal_per_sec": 8.599592567022968,
+      "ms_per_gal_1core": 116.28457885722635,
+      "sec_per_100k_tile_1node": 60.56488482147206,
+      "median_worker_sec": 3.992556066950783,
+      "wall_incl_warmup_sec": 10.405973284970969,
+      "total_galaxies_measured": 6720
+    },
+    {
+      "label": "path_a3_rgz_51_fusion",
+      "engine": "path_a3_numba",
+      "bands": [
+        "r",
+        "g",
+        "z"
+      ],
+      "mode": "fusion",
+      "workers": 192,
+      "threads_per_worker": 1,
+      "node_gal_per_sec": 1623.6619735044164,
+      "per_core_gal_per_sec": 8.456572778668836,
+      "ms_per_gal_1core": 118.25121431254469,
+      "sec_per_100k_tile_1node": 61.589174121117026,
+      "median_worker_sec": 3.5424185465089977,
+      "wall_incl_warmup_sec": 8.49813393317163,
+      "total_galaxies_measured": 5760
+    },
+    {
+      "label": "jax_cpu_r_51_fixnoise_fp32m",
+      "engine": "jax_cpu",
+      "bands": [
+        "r"
+      ],
+      "mode": "fixnoise",
+      "fp32_mcal": true,
+      "batch_size": 16,
+      "workers": 16,
+      "threads_per_worker": 12,
+      "node_gal_per_sec": 106.15380860291094,
+      "per_core_gal_per_sec": 0.5528844198068278,
+      "ms_per_gal_1core": 1808.6962919833948,
+      "sec_per_100k_tile_1node": 942.0293187413514,
+      "median_worker_sec": 7.320523011498153,
+      "wall_incl_warmup_sec": 28.74797119991854,
+      "total_galaxies_measured": 768
+    },
+    {
+      "label": "jax_cpu_r_51_fusion_fp32m",
+      "engine": "jax_cpu",
+      "bands": [
+        "r"
+      ],
+      "mode": "fusion",
+      "fp32_mcal": true,
+      "batch_size": 16,
+      "workers": 16,
+      "threads_per_worker": 12,
+      "node_gal_per_sec": 78.23441032284886,
+      "per_core_gal_per_sec": 0.40747088709817114,
+      "ms_per_gal_1core": 2454.1630621062554,
+      "sec_per_100k_tile_1node": 1278.2099281803414,
+      "median_worker_sec": 9.841663728002459,
+      "wall_incl_warmup_sec": 22.967414126964286,
+      "total_galaxies_measured": 768
+    },
+    {
+      "label": "jax_cpu_r_51_fusion_fp64",
+      "engine": "jax_cpu",
+      "bands": [
+        "r"
+      ],
+      "mode": "fusion",
+      "fp32_mcal": false,
+      "batch_size": 16,
+      "workers": 16,
+      "threads_per_worker": 12,
+      "node_gal_per_sec": 71.02826539079409,
+      "per_core_gal_per_sec": 0.36993888224371924,
+      "ms_per_gal_1core": 2703.149217337989,
+      "sec_per_100k_tile_1node": 1407.8902173635358,
+      "median_worker_sec": 7.183141020475887,
+      "wall_incl_warmup_sec": 20.726146056083962,
+      "total_galaxies_measured": 512
+    },
+    {
+      "label": "jax_cpu_rz_51_fusion_fp32m",
+      "engine": "jax_cpu",
+      "bands": [
+        "r",
+        "z"
+      ],
+      "mode": "fusion",
+      "fp32_mcal": true,
+      "batch_size": 16,
+      "workers": 16,
+      "threads_per_worker": 12,
+      "node_gal_per_sec": 68.40212918643336,
+      "per_core_gal_per_sec": 0.3562610895126737,
+      "ms_per_gal_1core": 2806.9301684556426,
+      "sec_per_100k_tile_1node": 1461.942796070647,
+      "median_worker_sec": 7.515051870374009,
+      "wall_incl_warmup_sec": 21.378559472970665,
+      "total_galaxies_measured": 512
+    },
+    {
+      "label": "jax_cpu_rgz_51_fusion_fp32m",
+      "engine": "jax_cpu",
+      "bands": [
+        "r",
+        "g",
+        "z"
+      ],
+      "mode": "fusion",
+      "fp32_mcal": true,
+      "batch_size": 16,
+      "workers": 16,
+      "threads_per_worker": 12,
+      "node_gal_per_sec": 56.25597961327413,
+      "per_core_gal_per_sec": 0.2929998938191361,
+      "ms_per_gal_1core": 3412.9705201097554,
+      "sec_per_100k_tile_1node": 1777.5888125571644,
+      "median_worker_sec": 9.330786673584953,
+      "wall_incl_warmup_sec": 23.47008543019183,
+      "total_galaxies_measured": 512
+    }
+  ]
+}

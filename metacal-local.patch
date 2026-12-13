@@ -1,0 +1,13 @@
+diff --git a/metacal/metacalibration.py b/metacal/metacalibration.py
+index a646fc4..c9dc0ae 100644
+--- a/metacal/metacalibration.py
++++ b/metacal/metacalibration.py
+@@ -155,7 +155,7 @@ class Metacal:
+         self._dk = 2.0 * np.pi / self._npix
+         k1 = 2.0 * np.pi * np.fft.fftfreq(self._npix)
+         kxg, kyg = np.meshgrid(k1, k1)
+-        self._phase = np.exp(-1j * (kxg + kyg) * (self._npix - 1.0) / 2.0)
++        self._phase = np.exp(-1j * (kxg + kyg) * (self._lo + (self._N - 1.0) / 2.0))
+ 
+     def get_images(self):
+         """

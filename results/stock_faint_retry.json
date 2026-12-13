@@ -1,0 +1,57 @@
+{
+  "faint_fixnoise": {
+    "metacal_noise": "fixnoise",
+    "metacal_psf": "fitgauss",
+    "stamp_size": 51,
+    "bands": [
+      "r"
+    ],
+    "n_epochs_total": 5,
+    "n_galaxies": 25,
+    "n_ok": 25,
+    "n_fail": 0,
+    "extra_retries_per_gal": 0.0,
+    "mean_nfev_gal_per_obj": 324.68,
+    "mean_nfev_psf_per_obj": 1165.32,
+    "ms_per_gal": {
+      "obs_and_uberseg_prep": 4.676046697422862,
+      "orig_psf_fit": 10.503949243575335,
+      "metacal_fft_and_noise": 243.32109909504652,
+      "reconv_psf_fit_5x": 45.280680479481816,
+      "gal_guesser": 6.922855526208878,
+      "gal_lm_solve": 80.7790640834719,
+      "gal_fit_total": 87.82865927554667,
+      "total_obj_compute": 391.614383039996
+    },
+    "gal_per_sec_1core": 2.5535323606790734
+  },
+  "faint_fusion": {
+    "metacal_noise": "fusion",
+    "metacal_psf": "fitgauss",
+    "stamp_size": 51,
+    "bands": [
+      "r"
+    ],
+    "n_epochs_total": 5,
+    "n_galaxies": 25,
+    "n_ok": 25,
+    "n_fail": 0,
+    "extra_retries_per_gal": 0.0,
+    "mean_nfev_gal_per_obj": 323.04,
+    "mean_nfev_psf_per_obj": 1165.64,
+    "ms_per_gal": {
+      "obs_and_uberseg_prep": 4.607816282659769,
+      "orig_psf_fit": 10.528153227642179,
+      "fusion_target_psf": 6.522076930850744,
+      "fusion_filter_build": 414.53540780581534,
+      "fusion_gal_noise_fft": 351.8885341193527,
+      "metacal_fft_and_noise": 772.9460188560188,
+      "reconv_psf_fit_5x": 45.570805352181196,
+      "gal_guesser": 6.904066167771816,
+      "gal_lm_solve": 80.9239867888391,
+      "gal_fit_total": 87.947534956038,
+      "total_obj_compute": 921.779883634299
+    },
+    "gal_per_sec_1core": 1.0848576951552715
+  }
+}
